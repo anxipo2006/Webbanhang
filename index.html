@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng trực tuyến</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Cửa hàng của tôi</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="add-product-section" style="margin-bottom: 2rem;">
+            <h2>Thêm sản phẩm mới</h2>
+            <form id="add-product-form" class="form-container">
+                <div class="form-group">
+                    <label for="ma_sp">Mã sản phẩm:</label>
+                    <input type="text" id="ma_sp" name="ma_sp" required placeholder="VD: SP006">
+                </div>
+                <div class="form-group">
+                    <label for="ten_sp">Tên sản phẩm:</label>
+                    <input type="text" id="ten_sp" name="ten_sp" required placeholder="VD: Áo khoác">
+                </div>
+                <div class="form-group">
+                    <label for="gia_tien">Giá tiền (VNĐ):</label>
+                    <input type="number" id="gia_tien" name="gia_tien" required min="0" placeholder="VD: 250000">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success" id="submit-product-btn">Thêm sản phẩm</button>
+                    <span id="add-product-message" style="margin-left: 10px; font-size: 14px;"></span>
+                </div>
+            </form>
+        </section>
+
+        <section class="products-section">
+            <h2>Danh sách sản phẩm</h2>
+            <div class="table-responsive">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>Mã SP</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá tiền</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-body">
+                        <tr>
+                            <td colspan="4" class="text-center">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cart-section">
+            <h2>Giỏ hàng của bạn</h2>
+            <div class="table-responsive">
+                <table id="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Số lượng</th>
+                            <th>Tổng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-body">
+                        <tr>
+                            <td colspan="5" class="text-center">Giỏ hàng trống</td>
+                        </tr>
+                    </tbody>
+                    <tfoot id="cart-footer" style="display: none;">
+                        <tr>
+                            <td colspan="3" class="text-right font-bold">Tổng cộng:</td>
+                            <td id="cart-total" class="font-bold text-blue">0 đ</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="checkout-container">
+                <button id="checkout-btn" class="btn btn-primary" style="display: none;">Thanh toán</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
+

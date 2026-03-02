@@ -1,0 +1,5 @@
+{
+  "name": "Simple E-commerce",
+  "description": "A simple e-commerce website using Vanilla JS and Supabase",
+  "requestFramePermissions": []
+}
