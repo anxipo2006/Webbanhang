@@ -186,6 +186,8 @@ function showMessage(msg, type) {
 }
 
 // Khởi chạy khi load trang
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fetchProducts);
+} else {
     fetchProducts();
-});
+}
